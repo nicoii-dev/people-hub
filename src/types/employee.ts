@@ -54,7 +54,8 @@ export interface Employee {
   dateHired: string;
   employmentStatus: EmployeeStatus;
   workLocation: string;
-  salaryGrade: number;
+  basicSalary: number | null;
+  allowance: number | null;
   education: EducationRecord[];
   skills: string[];
   governmentIds: GovernmentIds;

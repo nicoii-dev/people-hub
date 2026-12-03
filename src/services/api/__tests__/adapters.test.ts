@@ -190,7 +190,8 @@ describe("API adapters", () => {
       dateHired: "2026-02-01",
       employmentStatus: "active",
       workLocation: "Cebu",
-      salaryGrade: 12,
+      basicSalary: 25000,
+      allowance: 5000,
       education: [],
       skills: [],
       governmentIds: { sss: "1", philhealth: "2", pagibig: "3", tin: "4" },
@@ -205,6 +206,8 @@ describe("API adapters", () => {
       city: "Cebu",
       hiredAt: "2026-02-01",
       employmentStatus: "ACTIVE",
+      basicSalary: 25000,
+      allowance: 5000,
     });
     expect(dto).not.toHaveProperty("contactNumber");
     expect(dto).not.toHaveProperty("avatarColor");

@@ -43,6 +43,15 @@ import type {
   LeaveStatus,
   LeaveType,
 } from "@/types/leave";
+import type {
+  SalaryIncreaseApproval,
+  SalaryIncreaseApprovalStatus,
+  SalaryIncreaseApproverRole,
+  SalaryIncreaseCreateInput,
+  SalaryIncreaseQueryParams,
+  SalaryIncreaseRequest,
+  SalaryIncreaseStatus,
+} from "@/types/salary-increase";
 import type { BirthdayList } from "@/types/birthday";
 import type {
   GeneratePayrollInput,
@@ -245,7 +254,14 @@ export function toEmployee(value: unknown): Employee {
       "active",
     ),
     workLocation: str(raw.city),
-    salaryGrade: 0,
+    basicSalary:
+      raw.basicSalary === null || raw.basicSalary === undefined || raw.basicSalary === ""
+        ? null
+        : num(raw.basicSalary),
+    allowance:
+      raw.allowance === null || raw.allowance === undefined || raw.allowance === ""
+        ? null
+        : num(raw.allowance),
     education: [],
     skills: [],
     governmentIds: { sss: "", philhealth: "", pagibig: "", tin: "" },
@@ -308,6 +324,8 @@ function employeeFields(input: Partial<EmployeeCreateInput>): BackendRecord {
   assign("departmentId", input.departmentId);
   assign("positionId", input.positionId);
   assign("supervisorId", input.supervisorId);
+  if (input.basicSalary !== undefined) fields.basicSalary = input.basicSalary;
+  if (input.allowance !== undefined) fields.allowance = input.allowance;
   return fields;
 }
 
@@ -1322,4 +1340,114 @@ export function toAuthSession(value: unknown): AuthSession {
 export function activeCompanyId(value: unknown): string | null {
   const activeCompany = asRecord(asRecord(value).activeCompany);
   return activeCompany.id ? str(activeCompany.id) : null;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Salary increases                                                           */
+/* -------------------------------------------------------------------------- */
+
+const API_SALARY_INCREASE_STATUS: Record<string, SalaryIncreaseStatus> = {
+  PENDING: "pending",
+  APPROVED: "approved",
+  REJECTED: "rejected",
+  CANCELLED: "cancelled",
+};
+
+export const SALARY_INCREASE_STATUS_TO_API: Record<SalaryIncreaseStatus, string> = {
+  pending: "PENDING",
+  approved: "APPROVED",
+  rejected: "REJECTED",
+  cancelled: "CANCELLED",
+};
+
+function toSalaryIncreaseApproval(value: unknown): SalaryIncreaseApproval {
+  const raw = asRecord(value);
+  const actedBy = raw.actedBy ? asRecord(raw.actedBy) : null;
+  return {
+    id: str(raw.id),
+    approverRole: str(raw.approverRole) as SalaryIncreaseApproverRole,
+    status: str(raw.status) as SalaryIncreaseApprovalStatus,
+    actedBy: actedBy
+      ? {
+          id: str(actedBy.id),
+          firstName: str(actedBy.firstName),
+          lastName: str(actedBy.lastName),
+          email: str(actedBy.email),
+        }
+      : null,
+    actedAt: raw.actedAt ? iso(raw.actedAt) : null,
+    comments: nullableStr(raw.comments),
+  };
+}
+
+export function toSalaryIncrease(value: unknown): SalaryIncreaseRequest {
+  const raw = asRecord(value);
+  const employee = asRecord(raw.employee);
+  const requestedBy = asRecord(raw.requestedBy);
+  const rejectedBy = raw.rejectedBy ? asRecord(raw.rejectedBy) : null;
+  const approvals = Array.isArray(raw.approvals) ? raw.approvals : [];
+  return {
+    id: str(raw.id),
+    companyId: str(raw.companyId),
+    employee: {
+      id: str(employee.id),
+      employeeNumber: str(employee.employeeNumber),
+      firstName: str(employee.firstName),
+      lastName: str(employee.lastName),
+    },
+    requestedBy: {
+      id: str(requestedBy.id),
+      firstName: str(requestedBy.firstName),
+      lastName: str(requestedBy.lastName),
+      email: str(requestedBy.email),
+    },
+    currentBasicSalary:
+      raw.currentBasicSalary === null || raw.currentBasicSalary === undefined || raw.currentBasicSalary === ""
+        ? null
+        : num(raw.currentBasicSalary),
+    proposedBasicSalary: num(raw.proposedBasicSalary),
+    currentAllowance:
+      raw.currentAllowance === null || raw.currentAllowance === undefined || raw.currentAllowance === ""
+        ? null
+        : num(raw.currentAllowance),
+    proposedAllowance:
+      raw.proposedAllowance === null || raw.proposedAllowance === undefined || raw.proposedAllowance === ""
+        ? null
+        : num(raw.proposedAllowance),
+    effectiveDate: day(raw.effectiveDate),
+    reason: nullableStr(raw.reason),
+    status: enumMap(API_SALARY_INCREASE_STATUS, raw.status, "pending"),
+    appliedAt: raw.appliedAt ? iso(raw.appliedAt) : null,
+    rejectedAt: raw.rejectedAt ? iso(raw.rejectedAt) : null,
+    rejectedBy: rejectedBy
+      ? {
+          id: str(rejectedBy.id),
+          firstName: str(rejectedBy.firstName),
+          lastName: str(rejectedBy.lastName),
+          email: str(rejectedBy.email),
+        }
+      : null,
+    approvals: approvals.map(toSalaryIncreaseApproval),
+    createdAt: iso(raw.createdAt),
+    updatedAt: iso(raw.updatedAt),
+  };
+}
+
+export function toSalaryIncreaseQuery(params: SalaryIncreaseQueryParams = {}): ListParams {
+  return {
+    ...params,
+    ...(params.status ? { status: SALARY_INCREASE_STATUS_TO_API[params.status] } : {}),
+  };
+}
+
+export function fromSalaryIncreaseCreate(input: SalaryIncreaseCreateInput): BackendRecord {
+  return {
+    employeeId: input.employeeId,
+    proposedBasicSalary: input.proposedBasicSalary,
+    ...(input.proposedAllowance !== undefined && input.proposedAllowance !== null
+      ? { proposedAllowance: input.proposedAllowance }
+      : {}),
+    effectiveDate: input.effectiveDate,
+    ...(input.reason?.trim() ? { reason: input.reason.trim() } : {}),
+  };
 }

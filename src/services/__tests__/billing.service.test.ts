@@ -44,7 +44,7 @@ describe("billing service (mock mode)", () => {
       amount: 69000,
       currency: "PHP",
       status: "paid",
-      method: "Stripe (demo)",
+      method: "PayMongo (demo)",
     });
   });
 

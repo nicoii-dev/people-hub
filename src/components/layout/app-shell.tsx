@@ -6,6 +6,7 @@ import { findNavItem } from "@/config/navigation";
 import { MockLogin } from "@/features/auth/components/mock-login";
 import { useAuth } from "@/features/auth/hooks";
 import { TrialBanner } from "@/features/trial/components/trial-banner";
+import { useCurrency } from "@/hooks/use-currency";
 import { usePathname, useRouter } from "next/navigation";
 import { Header } from "./header";
 import { MobileSidebar } from "./mobile-sidebar";
@@ -14,6 +15,7 @@ import { useAppSelector } from "@/store";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { authenticated, user, hydrated } = useAuth();
+  useCurrency();
   const collapsed = useAppSelector((state) => state.ui.sidebarCollapsed);
   const pathname = usePathname();
   const router = useRouter();

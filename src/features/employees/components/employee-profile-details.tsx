@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { formatDate } from "@/lib/utils";
+import { formatCurrency, formatDate } from "@/lib/utils";
 import type { Department } from "@/types/department";
 import type { Employee } from "@/types/employee";
 import type { Position } from "@/types/position";
@@ -58,7 +58,14 @@ export function EmployeeProfileDetails({
           <Detail label="Employment type" value={employee.employmentType} />
           <Detail label="Date hired" value={formatDate(employee.dateHired)} />
           <Detail label="Work location" value={employee.workLocation} />
-          <Detail label="Salary grade" value={employee.salaryGrade} />
+          <Detail
+            label="Basic salary"
+            value={employee.basicSalary === null ? "—" : formatCurrency(employee.basicSalary)}
+          />
+          <Detail
+            label="Allowance"
+            value={employee.allowance === null ? "—" : formatCurrency(employee.allowance)}
+          />
         </CardContent>
       </Card>
 

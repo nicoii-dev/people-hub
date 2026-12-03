@@ -37,7 +37,12 @@ export const employeeFormSchema = z.object({
   dateHired: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Select a valid hire date"),
   employmentStatus: z.enum(EMPLOYEE_STATUSES),
   workLocation: z.string().trim().min(1, "Work location is required"),
-  salaryGrade: z.number().int().min(1, "Salary grade must be at least 1").max(100),
+  basicSalary: z.number().min(0, "Basic salary must be 0 or greater"),
+  allowance: z
+    .number()
+    .min(0, "Allowance must be 0 or greater")
+    .optional()
+    .nullable(),
   education: z.array(
     z.object({
       id: z.string(),
@@ -100,7 +105,8 @@ export function employeeToFormValues(employee?: Employee | null): EmployeeFormVa
       dateHired: "2026-11-22",
       employmentStatus: "active",
       workLocation: "Pasig City",
-      salaryGrade: 11,
+      basicSalary: 0,
+      allowance: null,
       education: [],
       skillsText: "",
       governmentIds: { sss: "", philhealth: "", pagibig: "", tin: "" },
@@ -128,7 +134,8 @@ export function employeeToFormValues(employee?: Employee | null): EmployeeFormVa
     dateHired: employee.dateHired,
     employmentStatus: employee.employmentStatus,
     workLocation: employee.workLocation,
-    salaryGrade: employee.salaryGrade,
+    basicSalary: employee.basicSalary ?? 0,
+    allowance: employee.allowance ?? null,
     education: employee.education.map((record) => ({ ...record })),
     skillsText: employee.skills.join(", "),
     governmentIds: { ...employee.governmentIds },
@@ -157,7 +164,8 @@ export function employeeFormToInput(values: EmployeeFormValues): EmployeeCreateI
     dateHired: values.dateHired,
     employmentStatus: values.employmentStatus,
     workLocation: values.workLocation,
-    salaryGrade: values.salaryGrade,
+    basicSalary: values.basicSalary,
+    allowance: values.allowance ?? null,
     education: values.education.map((record) => ({ ...record })),
     skills: splitSkills(values.skillsText),
     governmentIds: { ...values.governmentIds },

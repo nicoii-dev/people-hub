@@ -1,6 +1,7 @@
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Badge } from "@/components/ui/badge";
+import { formatCurrency } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Department } from "@/types/department";
 import type { Employee } from "@/types/employee";
@@ -35,7 +36,9 @@ export function EmployeeProfileHeader({ employee, department, position }: Employ
           <div className="flex flex-wrap gap-2">
             <Badge variant="secondary">{employee.employmentType}</Badge>
             <Badge variant="outline">{employee.workLocation}</Badge>
-            <Badge variant="outline">Salary grade {employee.salaryGrade}</Badge>
+            <Badge variant="outline">
+              {employee.basicSalary === null ? "Basic salary —" : `Basic salary ${formatCurrency(employee.basicSalary)}`}
+            </Badge>
           </div>
         </div>
       </CardContent>

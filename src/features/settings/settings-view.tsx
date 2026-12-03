@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
-import { Building2, RotateCcw, ShieldCheck, UsersRound } from "lucide-react";
+import { Banknote, Building2, RotateCcw, ShieldCheck, UsersRound } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +10,14 @@ import { ErrorState } from "@/components/shared/error-state";
 import { LoadingSkeleton } from "@/components/shared/loading-skeleton";
 import { ROLE_LABELS, ROLE_PERMISSIONS } from "@/config/permissions";
 import { useAuth, usePermission } from "@/features/auth/hooks";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useCurrency } from "@/hooks/use-currency";
 import { useCompanyProfile, useSystemUsers } from "@/hooks/use-settings";
 import { resetMockData } from "@/services/mock/persistence";
 
@@ -19,6 +27,7 @@ export function SettingsView() {
   const canManage = usePermission("settings:manage");
   const companyQuery = useCompanyProfile();
   const usersQuery = useSystemUsers();
+  const { currency, setCurrency, options: currencyOptions } = useCurrency();
 
   if (companyQuery.isError || usersQuery.isError) {
     return (
@@ -134,6 +143,35 @@ export function SettingsView() {
           </p>
           <p className="text-xs text-muted-foreground">
             Use the role switcher in the header to preview another role.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Banknote className="size-4 text-primary" />
+            Currency
+          </CardTitle>
+          <CardDescription>
+            Auto-detected from your location. Change it anytime to update money displays.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <Select value={currency} onValueChange={(value) => setCurrency(value as typeof currency)}>
+            <SelectTrigger>
+              <SelectValue placeholder="Select currency" />
+            </SelectTrigger>
+            <SelectContent>
+              {currencyOptions.map((option) => (
+                <SelectItem key={option.code} value={option.code}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="text-xs text-muted-foreground">
+            Applies to salary, payroll, billing, and other money values across the app.
           </p>
         </CardContent>
       </Card>

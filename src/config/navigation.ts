@@ -3,6 +3,7 @@ import {
   BarChart3,
   BriefcaseBusiness,
   Building2,
+  BadgeDollarSign,
   CalendarCheck2,
   CalendarDays,
   ClipboardList,
@@ -103,6 +104,13 @@ export const navigation: NavItem[] = [
     href: "/leave",
     icon: CalendarDays,
     permission: "leave:view",
+    available: true,
+  },
+  {
+    label: "Salary Increases",
+    href: "/salary-increases",
+    icon: BadgeDollarSign,
+    permission: "salary-increases:view",
     available: true,
   },
   {

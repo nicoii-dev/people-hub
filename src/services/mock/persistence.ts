@@ -12,6 +12,7 @@ export const MOCK_COLLECTIONS = {
   attendance: "attendance",
   leaves: "leaves",
   leaveBalances: "leave-balances",
+  salaryIncreases: "salary-increases",
   payrollPeriods: "payroll-periods",
   payrollRecords: "payroll-records",
   jobs: "jobs",

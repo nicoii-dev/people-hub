@@ -302,13 +302,38 @@ export function EmployeeFormDialog({
               <FormField label="Date hired" htmlFor="dateHired" error={errors.dateHired?.message}>
                 <Input id="dateHired" type="date" {...register("dateHired")} />
               </FormField>
-              <FormField label="Salary grade" htmlFor="salaryGrade" error={errors.salaryGrade?.message}>
-                <Input id="salaryGrade" type="number" min={1} max={100} {...register("salaryGrade", { valueAsNumber: true })} />
+              <FormField label="Basic salary" htmlFor="basicSalary" error={errors.basicSalary?.message}>
+                <Input
+                  id="basicSalary"
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  {...register("basicSalary", { valueAsNumber: true })}
+                />
               </FormField>
-              <FormField label="Skills" htmlFor="skillsText" error={errors.skillsText?.message} hint="Separate skills with commas.">
-                <Input id="skillsText" {...register("skillsText")} />
+              <FormField
+                label="Allowance (optional)"
+                htmlFor="allowance"
+                error={errors.allowance?.message}
+              >
+                <Input
+                  id="allowance"
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  placeholder="0.00"
+                  {...register("allowance", {
+                    setValueAs: (value) =>
+                      value === "" || value === null || Number.isNaN(Number(value))
+                        ? null
+                        : Number(value),
+                  })}
+                />
               </FormField>
             </div>
+            <FormField label="Skills" htmlFor="skillsText" error={errors.skillsText?.message} hint="Separate skills with commas.">
+              <Input id="skillsText" {...register("skillsText")} />
+            </FormField>
             <FormField label="Nationality" htmlFor="nationality" error={errors.nationality?.message}>
               <Input id="nationality" {...register("nationality")} />
             </FormField>

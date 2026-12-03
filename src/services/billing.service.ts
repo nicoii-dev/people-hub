@@ -74,7 +74,7 @@ const apiBillingService: BillingService = {
     });
 
     if (!response.data?.url) {
-      throw new Error("Stripe did not return a checkout URL.");
+      throw new Error("PayMongo did not return a checkout URL.");
     }
 
     return success(

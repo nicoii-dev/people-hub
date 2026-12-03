@@ -139,7 +139,7 @@ const mockPlatformService: PlatformService = {
       amount: input.amount,
       currency: input.currency,
       status: "paid",
-      method: "Stripe (demo)",
+      method: "PayMongo (demo)",
       issuedAt: MOCK_TODAY,
       paidAt: `${MOCK_TODAY}T12:00:00`,
     };

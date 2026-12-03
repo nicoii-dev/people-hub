@@ -34,6 +34,8 @@ export const queryKeys = {
   timeClock: (employeeId: string) => ["time-clock", employeeId] as const,
   leaves: ["leaves"] as const,
   leaveBalances: ["leave-balances"] as const,
+  salaryIncreases: ["salary-increases"] as const,
+  salaryIncrease: (id: string) => ["salary-increases", id] as const,
   payrollPeriods: ["payroll-periods"] as const,
   payrollRecords: ["payroll-records"] as const,
   jobs: ["jobs"] as const,

@@ -127,7 +127,8 @@ export const employeeSeed: Employee[] = profiles.map((profile, index) => {
     dateHired: mockDate(-profile.hiredDaysAgo),
     employmentStatus: profile.status,
     workLocation: profile.workLocation,
-    salaryGrade: position.salaryGrade,
+    basicSalary: 20000 + position.salaryGrade * 2500,
+    allowance: index % 3 === 0 ? 2500 : null,
     education: [
       {
         id: `EDU-${id}-1`,

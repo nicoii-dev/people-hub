@@ -137,7 +137,7 @@ export function BillingView() {
       {
         onSuccess(result) {
           if (result.data.mode === "redirect") {
-            toast.info("Redirecting to secure Stripe checkout…");
+            toast.info("Redirecting to secure PayMongo checkout…");
             window.location.assign(result.data.url);
             return;
           }
@@ -201,7 +201,7 @@ export function BillingView() {
           <div>
             <p className="font-medium">Payment received</p>
             <p className="text-muted-foreground">
-              Stripe is confirming your subscription. Your plan will update in this workspace as soon as the webhook arrives.
+              PayMongo is confirming your subscription. Your plan will update in this workspace as soon as the webhook arrives.
             </p>
           </div>
         </div>
@@ -243,7 +243,7 @@ export function BillingView() {
                     ? `${currentCompany.name} · ${currentCompany.employeeCount} employees`
                     : env.useMockData
                       ? "Select a company to manage billing"
-                      : "Subscription data is synced from Stripe"}
+                      : "Subscription data is synced from PayMongo"}
                 </CardDescription>
               </div>
             </div>
@@ -259,7 +259,7 @@ export function BillingView() {
             <p className="text-xs text-muted-foreground">Plan</p>
             <p className="font-medium">
               {plans.find((plan) => plan.id === currentCompany?.planId)?.name ??
-                (currentCompany ? "Starter" : "Managed by Stripe")}
+                (currentCompany ? "Starter" : "Managed by PayMongo")}
             </p>
           </div>
           <div>
@@ -274,7 +274,7 @@ export function BillingView() {
           </div>
           <div className="flex items-center gap-2 text-muted-foreground">
             <ShieldCheck className="size-4 text-primary" />
-            {env.useMockData ? "Demo billing — no real charges" : "Secure checkout powered by Stripe"}
+            {env.useMockData ? "Demo billing — no real charges" : "Secure checkout powered by PayMongo"}
           </div>
         </CardContent>
       </Card>
@@ -405,7 +405,7 @@ export function BillingView() {
             <DialogDescription>
               {env.useMockData
                 ? "Demo checkout simulates a payment and activates the plan locally."
-                : "You will be redirected to Stripe to complete the payment securely."}
+                : "You will be redirected to PayMongo to complete the payment securely."}
             </DialogDescription>
           </DialogHeader>
 
@@ -451,7 +451,7 @@ export function BillingView() {
                 ? "Starting checkout…"
                 : env.useMockData
                   ? "Confirm demo payment"
-                  : "Continue to Stripe"}
+                  : "Continue to PayMongo"}
               {!checkout.isPending ? <ArrowRight /> : null}
             </Button>
           </DialogFooter>

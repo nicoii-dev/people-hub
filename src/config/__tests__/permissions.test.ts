@@ -118,6 +118,30 @@ describe("report access", () => {
   });
 });
 
+describe("salary increase access", () => {
+  const viewRoles: Role[] = [
+    "super_admin",
+    "admin",
+    "hr_head",
+    "finance_head",
+    "department_manager",
+  ];
+  const createRoles: Role[] = [...viewRoles];
+  const approveRoles: Role[] = ["super_admin", "admin", "hr_head", "finance_head"];
+
+  it.each(ROLES)("limits salary-increases:view for %s", (role) => {
+    expect(hasPermission(role, "salary-increases:view")).toBe(viewRoles.includes(role));
+  });
+
+  it.each(ROLES)("limits salary-increases:create for %s", (role) => {
+    expect(hasPermission(role, "salary-increases:create")).toBe(createRoles.includes(role));
+  });
+
+  it.each(ROLES)("limits salary-increases:approve for %s", (role) => {
+    expect(hasPermission(role, "salary-increases:approve")).toBe(approveRoles.includes(role));
+  });
+});
+
 describe("time entry access", () => {
   const viewRoles: Role[] = [...ROLES];
   const createRoles: Role[] = ["super_admin", "admin", "department_manager", "employee"];

@@ -16,8 +16,8 @@ export interface CheckoutInput {
 }
 
 /**
- * `redirect` is returned by the API (open the Stripe-hosted Checkout URL).
- * `mock` is returned locally when Stripe keys are not configured.
+ * `redirect` is returned by the API (open the PayMongo-hosted Checkout URL).
+ * `mock` is returned locally when PayMongo keys are not configured.
  */
 export type CheckoutResult =
   | { mode: "redirect"; url: string; plan: BillingPlanKey; cycle: BillingCycle }

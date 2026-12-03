@@ -83,6 +83,13 @@ export const API_ENDPOINTS = {
     `${company(companyId)}/leave-requests/${encodeURIComponent(id)}/${decision}`,
   leaveTypes: (companyId?: string) => `${company(companyId)}/leave-types`,
   leaveBalances: (companyId?: string) => `${company(companyId)}/leave-balances`,
+  salaryIncreases: (companyId?: string) => `${company(companyId)}/salary-increases`,
+  salaryIncrease: (id: string, companyId?: string) =>
+    `${company(companyId)}/salary-increases/${encodeURIComponent(id)}`,
+  salaryIncreaseApprove: (id: string, companyId?: string) =>
+    `${company(companyId)}/salary-increases/${encodeURIComponent(id)}/approve`,
+  salaryIncreaseReject: (id: string, companyId?: string) =>
+    `${company(companyId)}/salary-increases/${encodeURIComponent(id)}/reject`,
   payrollPeriods: (companyId?: string) => `${company(companyId)}/payroll/periods`,
   payrollPeriod: (id: string, companyId?: string) =>
     `${company(companyId)}/payroll/periods/${encodeURIComponent(id)}`,
